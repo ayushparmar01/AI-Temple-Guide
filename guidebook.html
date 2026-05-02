@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Smart Travel Guide - Hackathon Project</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background: #f4f7f8;
+            color: #333;
+            line-height: 1.6;
+        }
+
+
+ header {
+      height: 200px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: black;
+      font-size: 2rem;
+      font-weight: bold;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.4);
+      background: linear-gradient(135deg, 
+        #ff6f61, 
+        #ffcc00, 
+        #33ccff, 
+        #9966ff, 
+        #00cc99);
+      background-size: 400% 400%;
+      animation: gradientMove 8s ease infinite,
+                 pulseGlow 6s ease-in-out infinite,
+                 diagonalShift 12s linear infinite;
+    }
+
+    header span {
+      display: inline-block;
+      animation: textGlow 3s ease-in-out infinite, floatText 4s ease-in-out infinite;
+    }
+
+    /* Gradient background animation */
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Background brightness pulsing */
+    @keyframes pulseGlow {
+      0%, 100% { filter: brightness(100%); }
+      50% { filter: brightness(120%); }
+    }
+
+    /* Diagonal wave shift */
+    @keyframes diagonalShift {
+      0% { background-position: 0% 0%; }
+      50% { background-position: 100% 100%; }
+      100% { background-position: 0% 0%; }
+    }
+
+    /* Text glowing effect */
+    @keyframes textGlow {
+      0%, 100% { text-shadow: 0 0 10px #fff, 0 0 20px #ffcc00, 0 0 40px #ff33cc; }
+      50% { text-shadow: 0 0 20px #fff, 0 0 40px #33ccff, 0 0 60px #00ff99; }
+    }
+
+    /* Floating bounce */
+    @keyframes floatText {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+        
+      
+        nav {
+            display: flex;
+            justify-content: center;
+            background: #0057b3b6;
+            padding: 10px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+
+        .hero {
+            background: url('https://source.unsplash.com/1600x600/?travel,landscape') no-repeat center center/cover;
+            height: 20vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            background: rgba(0,0,0,0.5);
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 40px;
+        }
+
+        .feature-box {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-box:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-box h3 {
+            margin-bottom: 15px;
+            color: #007BFF;
+        }
+
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+        a.log{
+            text-align: end;
+            margin-left: 1%;
+        }
+        .ask-bar {
+            background-color: #fff;
+            padding: 20px 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            width: 550px;
+            max-width: 95%;
+            margin: 30px auto;
+        }
+
+        .ask-bar input {
+            flex: 1;
+            padding: 10px 15px;
+            border: 1px solid #ccc;
+            border-radius: 20px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .ask-bar button {
+            background-color: #3498db;
+            border: none;
+            color: #fff;
+            padding: 10px 20px;
+            margin-left: 10px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .ask-bar button:hover {
+            background-color: #2980b9;
+        }
+
+        .mic-button {
+            background-color: #2ecc71;
+            border: none;
+            color: #fff;
+            padding: 10px 15px;
+            margin-left: 10px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .mic-button:hover {
+            background-color: #27ae60;
+        }
+
+        .response-box {
+            max-width: 600px;
+            margin: 20px auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        .pls{
+            margin-right: 10px;
+
+        }
+        .model-container {
+            perspective: 1000px;
+        }
+
+        .human-model {
+            width: 300px;
+            transition: transform 0.6s;
+            cursor: pointer;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            margin-left: 40%;
+            
+        }
+
+        .human-model:hover {
+            transform: rotateY(20deg);
+        }
+
+        .video-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -1; /* Puts the video behind all other content */
+}
+
+.video-container video {
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    object-fit: cover; /* Ensures the video covers the container without stretching */
+}
+
+.content {
+    position: relative;
+    z-index: 1; 
+    color: rgb(255, 255, 255); 
+    text-align: center;
+    padding: 50px;
+
+}
+
+.menu-container {
+      position: center;
+      margin-right: 10px;
+    }
+
+    .plus-btn {
+
+
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: #00a86b;
+      color: white;
+      font-size: 30px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      transition: transform 0.3s ease;
+
+    }
+
+    .plus-btn.open {
+      transform: rotate(45deg);
+    }
+
+    /* Menu Items */
+    .menu-items {
+      position: absolute;
+      bottom: 70px;
+      right: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .menu-items.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .menu-item {
+      padding: 10px 15px;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .menu-item:hover {
+      background: #00a86b;
+      color: white;
+    }
+    .deep-search-btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 16px;
+      background-color: #005f99; /* deep blue */
+      color: white;
+      font-size: 16px;
+      font-weight: 500;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+    }
+    .deep-search-btn:hover {
+      background-color: #004a78;
+      transform: scale(1.05);
+    }
+    .deep-search-btn .search-icon {
+      margin-right: 8px;
+      width: 24px;
+      height: 24px;
+    }
+        .map-btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 16px;
+      background-color: #00A86B; /* green theme */
+      color: white;
+      font-size: 16px;
+      font-weight: 500;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+    }
+    .map-btn:hover {
+      background-color: #008f59;
+      transform: scale(1.05);
+    }
+    .map-btn .map-icon {
+      margin-right: 8px;
+      width: 22px;
+      height: 22px;
+    }
+    .wave-container {
+      position: relative;
+      width: 600px;
+      height: 200px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-left: 30%;
+    }
+
+    /* Center axis line */
+    .axis {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: gray;
+    }
+
+    .bar {
+      width: 6px;
+      background: rgb(255, 255, 255);
+      border-radius: 4px;
+      height: 20px;
+      animation: fluctuate 1.5s infinite ease-in-out;
+      animation-play-state: paused;
+      transform-origin: center;
+    }
+
+    /* Fluctuation like sine wave */
+    @keyframes fluctuate {
+      0%   { height: 20px; }
+      25%  { height: 100px; }
+      50%  { height: 20px; }
+      75%  { height: 100px; }
+      100% { height: 20px; }
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      background: black;
+      color: white;
+    }
+
+    </style>
+</head>
+
+<body>
+    <header><span>
+         <h1> Smart AI Modal </h1>
+        </span>
+    </header>
+
+    <nav>
+        <a class ="hom" href="/guidebook.html">Home</a>
+        <a class ="fea" href="/feature.html">Features</a>
+        <a class ="abo" href="/about.html">About</a>
+        <a class ="con" href="#">Contact</a>
+        <a class ="log" href="/login.html"> Log in</a>
+    </nav>
+
+
+
+    <div class="video-container">
+    <video autoplay muted loop playsinline>
+        <source src="images/Grey Technology Background Video [4K].mp4" type="video/mp4">
+    </video>
+</div><div class=""></div>
+
+
+
+<div class="content">
+    <h1>Explore Smarter with Our Intelligent</h1>
+    <h1>"AI Travel Guide"</h1>
+    <p>Our AI model is an intelligent travel guide that provides real-time information, voice interaction, and personalized recommendations to enhance your travel experience..</p>
+</div>
+
+    <section class="hero">
+        <h1>Discover New Places Smarter, Faster, and Easier</h1>
+    </section>
+     <div class="model-container">
+        <img src="images/Picsart_25-09-21_21-04-50-372.png" alt="3D Human Model" class="human-model">
+    </div>
+    <div class="wave-container" id="wave">
+    <div class="axis"></div>
+  </div>
+
+ 
+    <div class="ask-bar">
+        
+        <div class="menu-container">
+    <div class="menu-items">
+      <div class="menu-item"><svg xmlns="http://www.w3.org/2000/svg" 
+     width="30" height="30" viewBox="0 0 24 24" 
+     fill="none" stroke="white" stroke-width="2" 
+     stroke-linecap="round" stroke-linejoin="round" 
+     style="background:#00A86B; border-radius:12px; padding:6px; cursor:pointer;">
+  <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+  <polyline points="7 9 12 4 17 9"/>
+  <line x1="12" y1="4" x2="12" y2="16"/>
+</svg></div>
+      <div class="menu-item"><button class="deep-search-btn" title="Deep Search">
+    <svg xmlns="http://www.w3.org/2000/svg"
+         viewBox="0 0 24 24"
+         fill="none" stroke="currentColor" stroke-width="2"
+         stroke-linecap="round" stroke-linejoin="round"
+         class="search-icon">
+      <circle cx="11" cy="11" r="8"></circle>
+      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      <!-- extra deep lines -->
+      <line x1="11" y1="4" x2="11" y2="12"></line>
+      <line x1="7" y1="8" x2="11" y2="12"></line>
+      <line x1="15" y1="8" x2="11" y2="12"></line>
+    </svg>
+    <span>Deep Search</span>
+  </button></div>
+      <div class="menu-item"><button class="map-btn" title="Open Map">
+    <svg xmlns="http://www.w3.org/2000/svg" 
+         viewBox="0 0 24 24" 
+         fill="none" stroke="currentColor" stroke-width="2" 
+         stroke-linecap="round" stroke-linejoin="round" 
+         class="map-icon">
+      <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
+      <line x1="8" y1="2" x2="8" y2="18"></line>
+      <line x1="16" y1="6" x2="16" y2="22"></line>
+    </svg>
+    <span>Map</span>
+  </button></div>
+      <div class="menu-item"><button style="padding:12px 24px; border:none; border-radius:10px; background:#0077b6; color:white; font-size:18px; font-weight:bold; cursor:pointer; display:flex; align-items:center; gap:8px;">
+  <svg xmlns="http://www.w3.org/2000/svg" height="24" width="24" fill="white">
+    <path d="M4 20V10q0-.825.588-1.412Q5.175 8 6 8h6q.825 0 1.413.588Q14 9.175 14 10v10Zm12 0v-6h4v6Zm-14 2h20v-2h-2V10q0-1.65-1.175-2.825Q17.65 6 16 6q-1.65 0-2.825 1.175Q12 8.35 12 10v10H2Z"/>
+  </svg>
+  Book Hotel
+</button>
+
+</div>
+      <div class="menu-item"><button style="padding:12px 24px; border:none; border-radius:10px; background:#f77f00; color:white; font-size:18px; font-weight:bold; cursor:pointer; display:flex; align-items:center; gap:8px;">
+  <svg xmlns="http://www.w3.org/2000/svg" height="24" width="24" fill="white">
+    <path d="M5 17q-.425 0-.712-.288Q4 16.425 4 16v-4q0-.425.288-.712Q4.575 11 5 11h1l1.1-3.3q.175-.5.613-.85Q8.15 6.5 8.7 6.5h6.6q.55 0 .987.35.438.35.613.85L18 11h1q.425 0 .712.288.288.287.288.712v4q0 .425-.288.712Q19.425 17 19 17Zm0-2h14v-2H5Zm3.4-4h7.2l-.6-2H9.95Z"/>
+  </svg>
+  Book Taxi
+</button>
+</div>
+    </div>
+         <button class="plus-btn" id="plusBtn">+</button>
+</div>
+
+
+        <input type="text" id="questionInput" placeholder="Type your question here..." />
+        <button onclick="startwave(); toggleSpeak()" 
+  style="background:#0077b6; border:none; padding:12px 20px; border-radius:8px; color:white; font-size:16px; font-weight:bold; cursor:pointer; display:flex; align-items:center; gap:8px;">
+  ▶ Start
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M22 2L11 13" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</button>
+
+        <button class="mic-button" onclick="startVoiceRecognition()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M12 14C13.6569 14 15 12.6569 15 11V5C15 3.34315 13.6569 2 12 2C10.3431 2 9 3.34315 9 5V11C9 12.6569 10.3431 14 12 14Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M19 11C19 14.3137 16.3137 17 13 17H11C7.68629 17 5 14.3137 5 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M12 17V22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M8 22H16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</button>
+    </div>
+
+    <div id="response" class="response-box">Ask Something To Me. </div>
+
+    <section class="features">
+        <div class="feature-box">
+            <h3>Instant Information</h3>
+            <p>Get instant information about places, attractions, and travel tips powered by AI.</p>
+        </div>
+        <div class="feature-box">
+            <h3>Smart Navigation</h3>
+            <p>Interactive maps and step-by-step navigation help you explore any destination effortlessly.</p>
+        </div>
+        <div class="feature-box">
+            <h3>Best Time to Visit</h3>
+            <p>Find the best time to visit locations based on weather, events, and local culture.</p>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2025 Smart Travel Guide | Developed by Your Golden Coders.
+    </footer>
+        <script>
+
+        function startVoiceRecognition() {
+            if (!('webkitSpeechRecognition' in window)) {
+                alert('Your browser does not support Speech Recognition.');
+                return;
+            }
+
+            const recognition = new webkitSpeechRecognition();
+            recognition.lang = 'en-US';
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+
+            recognition.start();
+
+            recognition.onresult = function(event) {
+                const speechResult = event.results[0][0].transcript;
+                questionInput.value = speechResult;
+                fetchWikipediaSummary(speechResult);
+            };
+
+            recognition.onerror = function(event) {
+                console.error('Speech recognition error:', event.error);
+                responseBox.innerText = "Error recognizing voice.";
+            };
+        }
+
+        function fetchWikipediaSummary(query) {
+            const apiUrl = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(query)}`;
+
+            fetch(apiUrl)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.extract) {
+                        responseBox.innerHTML = `<h3>${data.title}</h3><p>${data.extract}</p>`;
+                    } else {
+                        responseBox.innerText = "Prem Mandir is a beautiful and divine temple located in Vrindavan, India. It was built by Jagadguru Shri Kripalu Ji Maharaj and opened in 2012. The temple is made entirely of white marble and is dedicated to Lord Krishna and Radha, symbolizing pure love. Its walls are decorated with detailed carvings showing scenes from Krishna’s life, especially his childhood and Raas Leela with the Gopis. Surrounded by lovely gardens and fountains, Prem Mandir creates a peaceful and spiritual atmosphere. In the evening, the temple lights up with a special light and sound show that attracts many visitors. It is a must-visit place for devotees and tourists seeking spiritual experience and beauty.";
+                    }
+                })
+                .catch(err => {
+                    console.error(err);
+                    responseBox.innerText = "Error fetching data from Wikipedia.";
+                });
+        }
+        
+        const plusBtn = document.getElementById("plusBtn");
+    const menuItems = document.querySelector(".menu-items");
+
+    plusBtn.addEventListener("click", () => {
+      plusBtn.classList.toggle("open");
+      menuItems.classList.toggle("show");
+    });
+    const container = document.getElementById("wave");
+
+    // Create bars with sinusoidal phase shift
+    for (let i = 0; i < 40; i++) {
+      let bar = document.createElement("div");
+      bar.classList.add("bar");
+      bar.style.animationDelay = `${i * 0.1}s`; // phase shift
+      container.appendChild(bar);
+    }
+
+    function startWave() {
+      document.querySelectorAll('.bar').forEach(bar => {
+        bar.style.animationPlayState = 'running';
+      });
+    }
+
+    function stopWave() {
+      document.querySelectorAll('.bar').forEach(bar => {
+        bar.style.animationPlayState = 'paused';
+        bar.style.height = "20px"; // reset to axis
+      });
+    }
+
+    </script>
+
+    
+</body>
+
+</html>

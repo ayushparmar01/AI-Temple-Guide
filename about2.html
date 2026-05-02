@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Smart Travel Guide</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=2000&q=80') no-repeat center center fixed;
+            background-size: cover;
+            color: #333;
+        }
+
+        header {
+            position: relative;
+            height: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
+            overflow: hidden;
+        }
+
+        header h1 {
+            position: absolute;
+            font-size: 3em;
+            text-align: center;
+            z-index: 2;
+        }
+
+        .slideshow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            animation: slideShow 30s infinite;
+            background-size: cover;
+            background-position: center;
+            opacity: 0.8;
+        }
+
+        @keyframes slideShow {
+            0% { background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1350&q=80'); }
+            20% { background-image: url('https://images.unsplash.com/photo-1483683804023-6ccdb62f86ef?auto=format&fit=crop&w=1350&q=80'); }
+            40% { background-image: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1350&q=80'); }
+            60% { background-image: url('https://images.unsplash.com/photo-1505761671935-60b3a7427bad?auto=format&fit=crop&w=1350&q=80'); }
+            80% { background-image: url('https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1350&q=80'); }
+            100% { background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1350&q=80'); }
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: -80px auto 40px auto;
+            background-color: rgba(255, 255, 255, 0.95); /* Slightly transparent white */
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            animation: slideUp 1.5s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        h2 {
+            color: #2c3e50;
+            margin-top: 30px;
+            border-bottom: 2px solid #2980b9;
+            padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        h2 img {
+            height: 30px;
+            margin-right: 10px;
+        }
+
+        ul {
+            padding-left: 25px;
+        }
+
+        li {
+            margin-bottom: 12px;
+        }
+
+        .highlight {
+            color: #e67e22;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: rgba(44, 62, 80, 0.95);
+            color: #fff;
+            border-top: 3px solid #2980b9;
+            font-size: 0.9em;
+        }
+
+        img.hero-img {
+            width: 100%;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            animation: zoomIn 2s ease;
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.95); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="slideshow"></div>
+        <h1>Smart Travel Guide</h1>
+    </header>
+
+    <div class="container">
+        
+        <h2>🌍 Introduction</h2>
+        <p>In today's fast-moving world, traveling and tourism play a very important role. People love to explore new places, cultures, and experiences. However, many travelers face problems when they visit new places. They often don’t know where to go, what to see, or how to get accurate information.</p>
+        <p>Our project helps solve these problems by using smart technology. Our project is called the <span class="highlight">Smart Travel Guide</span>. It uses <strong>Artificial Intelligence (AI)</strong> to help tourists easily explore new places, find attractions, and learn about history and culture. This guide acts like a personal travel assistant that works anytime and anywhere.</p>
+
+        <h2>🎯 Our Mission</h2>
+        <p>Our mission is to make travel easier, smarter, and more enjoyable for everyone by providing useful, accurate, and easy-to-access travel information using AI technology.</p>
+        <ul>
+            <li>Provide accurate and up-to-date information about tourist places.</li>
+            <li>Help tourists navigate new cities easily.</li>
+            <li>Offer local history, culture, and best travel tips.</li>
+            <li>Save tourists time searching for information online.</li>
+            <li>Make travel planning simpler and faster.</li>
+        </ul>
+
+        <h2>💡 Problem Statement</h2>
+        <ul>
+            <li><strong>Lack of Accurate Information:</strong> Many tourists find it difficult to get correct details about places, timings, and attractions.</li>
+            <li><strong>Language Barriers:</strong> Tourists visiting foreign countries often face difficulty in understanding local language and asking for directions.</li>
+            <li><strong>Navigation Problems:</strong> Finding routes to different places can be confusing without a proper guide.</li>
+            <li><strong>Time Wasting:</strong> Searching for places, accommodations, food, and transportation takes a lot of time.</li>
+            <li><strong>Safety Concerns:</strong> Tourists sometimes unknowingly visit unsafe areas or make bad travel decisions.</li>
+        </ul>
+        <p>Our solution addresses all these problems in a smart way.</p>
+
+        <h2>🚀 Our Solution</h2>
+        <ul>
+            <li><strong>Place Information:</strong> Provides history, attractions, best visiting time, and cultural facts.</li>
+            <li><strong>Navigation Support:</strong> Offers simple navigation directions from current location to the destination.</li>
+            <li><strong>Language Translation:</strong> Helps translate local languages to the tourist’s language for easy communication.</li>
+            <li><strong>Safety Tips:</strong> Provides safety guidelines and alerts about unsafe areas.</li>
+            <li><strong>Nearby Recommendations:</strong> Suggests nearby hotels, restaurants, shops, and emergency services.</li>
+            <li><strong>24/7 Availability:</strong> Works all the time, without needing human intervention.</li>
+        </ul>
+
+        <h2>⚙️ How Our System Works</h2>
+        <ul>
+            <li><strong>User Request:</strong> The tourist types or speaks a query in the app, e.g., “Tell me about the Taj Mahal”.</li>
+            <li><strong>AI Processing:</strong> The AI model processes the query and searches for the correct information.</li>
+            <li><strong>Information Delivery:</strong> Presents easy-to-understand answers in text, images, or voice format.</li>
+            <li><strong>Navigation Support:</strong> Shows the best route using maps.</li>
+            <li><strong>Safety Alerts:</strong> Warns the tourist if they are heading toward an unsafe area.</li>
+        </ul>
+
+        <h2>🎯 Target Users</h2>
+        <ul>
+            <li>Individual Tourists</li>
+            <li>Group Travelers (e.g., school trips, family tours)</li>
+            <li>Senior Citizens</li>
+            <li>Foreign Tourists</li>
+            <li>Adventure Travelers</li>
+        </ul>
+
+        <h2>✅ Benefits of Our System</h2>
+        <ul>
+            <li>Time Saving – All information in one place.</li>
+            <li>User-Friendly – Simple text or voice commands.</li>
+            <li>Reliable Information – From trusted sources.</li>
+            <li>Safety First – Alerts and emergency contacts.</li>
+            <li>Language Translation – Breaks communication barriers.</li>
+            <li>Cost-Effective – No need to hire personal guides.</li>
+            <li>24/7 Support – Always available.</li>
+        </ul>
+
+        <h2>🛠️ Technologies We Used</h2>
+        <ul>
+            <li>Artificial Intelligence (AI)</li>
+            <li>Natural Language Processing (NLP)</li>
+            <li>Google Maps API</li>
+            <li>Translation APIs</li>
+            <li>Web Scraping</li>
+            <li>Mobile App Development</li>
+        </ul>
+
+        <h2>🧱 Challenges We Faced</h2>
+        <ul>
+            <li>Data Accuracy</li>
+            <li>Language Diversity</li>
+            <li>Connectivity Issues</li>
+            <li>User-Friendly Design</li>
+        </ul>
+
+        <h2>🌟 Impact and Future Scope</h2>
+        <p><strong>Impact:</strong></p>
+        <ul>
+            <li>More confident tourists.</li>
+            <li>Helps local tourism businesses.</li>
+            <li>Reduces dependency on traditional travel guides.</li>
+        </ul>
+
+        <p><strong>Future Scope:</strong></p>
+        <ul>
+            <li>Voice Interaction</li>
+            <li>Augmented Reality (AR) Support</li>
+            <li>Personalized Recommendations</li>
+            <li>Offline Mode</li>
+            <li>Integration with Booking Systems</li>
+        </ul>
+
+        <h2>🤝 Conclusion</h2>
+        <p>Our Smart Travel Guide is a step toward making travel and tourism smarter and easier for everyone. With advanced AI technology, accurate information, and user-friendly design, it helps tourists explore the world safely and happily.</p>
+        <p>We believe this system will change how people travel in the future by making it more independent, safer, and smarter.</p>
+
+    </div>
+
+    <footer>
+        © 2025 Smart Travel Guide. All Rights Reserved.
+    </footer>
+
+</body>
+
+</html>
+
+
+

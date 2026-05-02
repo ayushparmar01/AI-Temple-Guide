@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Smart Travel Guide - Hackathon Project</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background: #f4f7f8;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background: black ;
+            color: white;
+            padding: 60px;
+            text-align: center;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            background: #0057b3b6;
+            padding: 10px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+
+        .hero {
+            background: url('https://source.unsplash.com/1600x600/?travel,landscape') no-repeat center center/cover;
+            height: 20vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            background: rgba(0,0,0,0.5);
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 40px;
+        }
+
+        .feature-box {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-box:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-box h3 {
+            margin-bottom: 15px;
+            color: #007BFF;
+        }
+
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+        a.log{
+            text-align: end;
+            margin-left: 1%;
+        }
+        .ask-bar {
+            background-color: #fff;
+            padding: 20px 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            width: 550px;
+            max-width: 95%;
+            margin: 30px auto;
+        }
+
+        .ask-bar input {
+            flex: 1;
+            padding: 10px 15px;
+            border: 1px solid #ccc;
+            border-radius: 20px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .ask-bar button {
+            background-color: #3498db;
+            border: none;
+            color: #fff;
+            padding: 10px 20px;
+            margin-left: 10px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .ask-bar button:hover {
+            background-color: #2980b9;
+        }
+
+        .mic-button {
+            background-color: #2ecc71;
+            border: none;
+            color: #fff;
+            padding: 10px 15px;
+            margin-left: 10px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .mic-button:hover {
+            background-color: #27ae60;
+        }
+
+        .response-box {
+            max-width: 600px;
+            margin: 20px auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        .pls{
+            margin-right: 10px;
+
+        }
+        .model-container {
+            perspective: 1000px;
+        }
+
+        .human-model {
+            width: 300px;
+            transition: transform 0.6s;
+            cursor: pointer;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            margin-left: 40%;
+            
+        }
+
+        .human-model:hover {
+            transform: rotateY(20deg);
+        }
+
+        .video-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -1; /* Puts the video behind all other content */
+}
+
+.video-container video {
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    object-fit: cover; /* Ensures the video covers the container without stretching */
+}
+
+.content {
+    position: relative;
+    z-index: 1; 
+    color: rgb(255, 255, 255); 
+    text-align: center;
+    padding: 50px;
+}
+       
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Guide Book</h1>
+        <p>Your AI-powered travel assistant</p>
+    </header>
+
+    <nav>
+        <a class ="hom" href="/guidebook.html">Home</a>
+        <a class ="fea" href="/feature.html">Features</a>
+        <a class ="abo" href="/about.html">About</a>
+        <a class ="con" href="#">Contact</a>
+        <a class ="log" href="/login.html"> Log in</a>
+    </nav>
+
+
+
+    <div class="video-container">
+    <video autoplay muted loop playsinline>
+        <source src="images/Grey Technology Background Video [4K].mp4" type="video/mp4">
+    </video>
+</div><div class=""></div>
+
+
+
+<div class="content">
+    <h1>Explore Smarter with Our Intelligent</h1>
+    <h1>"AI Travel Guide"</h1>
+    <p>Our AI model is an intelligent travel guide that provides real-time information, voice interaction, and personalized recommendations to enhance your travel experience..</p>
+</div>
+
+    <section class="hero">
+        <h1>Discover New Places Smarter, Faster, and Easier</h1>
+    </section>
+     <div class="model-container">
+        <img src="images/Picsart_25-09-21_21-04-50-372.png" alt="3D Human Model" class="human-model">
+    </div>
+    <div class="ask-bar">
+         <button class="pls"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</button>
+        <input type="text" id="aaa" id="aaa" placeholder="Type your question here..."/>
+    <button id="micButton" onclick="toggleSpeak()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M22 2L11 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></button>
+
+    
+        <button class="mic-button" onclick="startVoiceRecognition()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M12 14C13.6569 14 15 12.6569 15 11V5C15 3.34315 13.6569 2 12 2C10.3431 2 9 3.34315 9 5V11C9 12.6569 10.3431 14 12 14Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M19 11C19 14.3137 16.3137 17 13 17H11C7.68629 17 5 14.3137 5 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M12 17V22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M8 22H16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</button>
+    </div>
+
+    <div id="response" class="response-box">Ask Something To Me. </div>
+
+    <section class="features">
+        <div class="feature-box">
+            <h3>Instant Information</h3>
+            <p>Get instant information about places, attractions, and travel tips powered by AI.</p>
+        </div>
+        <div class="feature-box">
+            <h3>Smart Navigation</h3>
+            <p>Interactive maps and step-by-step navigation help you explore any destination effortlessly.</p>
+        </div>
+        <div class="feature-box">
+            <h3>Best Time to Visit</h3>
+            <p>Find the best time to visit locations based on weather, events, and local culture.</p>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2025 Smart Travel Guide | Developed by Your Golden Coders.
+    </footer>
+        <script>
+        const responseBox = document.getElementById('response');
+        const aaa = document.getElementById('aaa');
+
+        function sendTextQuery() {
+            const query = aaa.value.trim();
+            if (query) {
+                fetchWikipediaSummary(query);
+            } else {
+                responseBox.innerText = "Please type a question.";
+            }
+        }
+
+        function startVoiceRecognition() {
+            if (!('webkitSpeechRecognition' in window)) {
+                alert('Your browser does not support Speech Recognition.');
+                return;
+            }
+
+            const recognition = new webkitSpeechRecognition();
+            recognition.lang = 'en-US';
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+
+            recognition.start();
+
+            recognition.onresult = function(event) {
+                const speechResult = event.results[0][0].transcript;
+                aaa.value = speechResult;
+                fetchWikipediaSummary(speechResult);
+            };
+
+            recognition.onerror = function(event) {
+                console.error('Speech recognition error:', event.error);
+                responseBox.innerText = "Error recognizing voice.";
+            };
+        }
+
+        function fetchWikipediaSummary(query) {
+            const apiUrl = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(query)}`;
+
+            fetch(apiUrl)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.extract) {
+                        responseBox.innerHTML = `<h3>${data.title}</h3><p>${data.extract}</p>`;
+                    } else {
+                        responseBox.innerText = "Banke Bihari Mandir is a famous Hindu temple in Vrindavan and it is dedicated to Lord Krishna It is one of the most visited temples where the deity is worshipped as Banke Bihari Ji The temple was built in the year 1864 and Swami Haridas who was the guru of Tansen established the idol The temple is located in the holy city of Vrindavan in Uttar Pradesh and devotees believe Banke Bihari is the combined form of Radha and Krishna The word Banke means bent in three places and the word Bihari means supreme enjoyer and together it represents the playful Krishna The idol of the deity is black in color and the eyes are very attractive and divine The idol is always kept hidden behind curtains and the curtains are opened and closed repeatedly during darshan This ritual is unique to the temple as devotees believe one cannot see Lord Krishna for long because His beauty is so powerful that it can make anyone faint The temple is always full of devotees who sing bhajans and ras leela songs in praise of Banke Bihari Ji The architecture of the temple is simple yet spiritual and built in Rajasthani style with arches and pillars The courtyard is large and filled with devotees especially during Janmashtami and Holi which are celebrated with great joy During Holi the deity is decorated with bright colors and devotees throw gulal in the air filling the whole atmosphere with divine joy On Radhashtami and during the month of Shravan special programs are organized in the temple Mangala Aarti is not performed daily here and it is done only once a year on Janmashtami The seva of the deity is performed in a very loving way with beautiful clothes sweets fruits and milk offered every day while devotees also offer flowers during darshan The street outside the temple is always busy with pilgrims and shops selling garlands prasad and souvenirs Foreign tourists also visit the temple and feel the spiritual vibration that touches every heart Banke Bihari Mandir is considered the soul of Vrindavan where devotees chant Radhe Radhe and the sound of bhajans creates a divine atmosphere People believe that visiting the temple fulfills wishes and they see it not just as a place of worship but as a place of divine love Banke Bihari Mandir continues to spread the glory of Lord Krishna";
+                    }
+                })
+                .catch(err => {
+                    console.error(err);
+                    responseBox.innerText = "Error fetching data from Wikipedia.";
+                });
+        }
+         let isSpeaking = false;
+        let utterance;
+
+        function toggleSpeak() {
+            const input = document.getElementById('aaa').value.trim().toLowerCase();
+            const micButton = document.getElementById('micButton');
+
+            if (isSpeaking) {
+                // Stop speech
+                speechSynthesis.cancel();
+                isSpeaking = false;
+                micButton.textContent = "Speak";
+            } else {
+                if (input === "") return alert("Please enter some text!");
+
+                let response = (input === "banke bihari mandir") 
+                    ? "Banke Bihari Mandir is a famous Hindu temple in Vrindavan and it is dedicated to Lord Krishna It is one of the most visited temples where the deity is worshipped as Banke Bihari Ji The temple was built in the year 1864 and Swami Haridas who was the guru of Tansen established the idol The temple is located in the holy city of Vrindavan in Uttar Pradesh and devotees believe Banke Bihari is the combined form of Radha and Krishna The word Banke means bent in three places and the word Bihari means supreme enjoyer and together it represents the playful Krishna The idol of the deity is black in color and the eyes are very attractive and divine The idol is always kept hidden behind curtains and the curtains are opened and closed repeatedly during darshan This ritual is unique to the temple as devotees believe one cannot see Lord Krishna for long because His beauty is so powerful that it can make anyone faint The temple is always full of devotees who sing bhajans and ras leela songs in praise of Banke Bihari Ji The architecture of the temple is simple yet spiritual and built in Rajasthani style with arches and pillars The courtyard is large and filled with devotees especially during Janmashtami and Holi which are celebrated with great joy During Holi the deity is decorated with bright colors and devotees throw gulal in the air filling the whole atmosphere with divine joy On Radhashtami and during the month of Shravan special programs are organized in the temple Mangala Aarti is not performed daily here and it is done only once a year on Janmashtami The seva of the deity is performed in a very loving way with beautiful clothes sweets fruits and milk offered every day while devotees also offer flowers during darshan The street outside the temple is always busy with pilgrims and shops selling garlands prasad and souvenirs Foreign tourists also visit the temple and feel the spiritual vibration that touches every heart Banke Bihari Mandir is considered the soul of Vrindavan where devotees chant Radhe Radhe and the sound of bhajans creates a divine atmosphere People believe that visiting the temple fulfills wishes and they see it not just as a place of worship but as a place of divine love Banke Bihari Mandir continues to spread the glory of Lord Krishna" 
+                    : input;
+
+                utterance = new SpeechSynthesisUtterance(response);
+                utterance.lang = 'en-US';
+
+                // When speech ends, reset button state
+                utterance.onend = () => {
+                    isSpeaking = false;
+                    micButton.textContent = "🔊 Speak";
+                };
+
+                speechSynthesis.speak(utterance);
+                isSpeaking = true;
+                micButton.textContent = "⏹️ Stop";
+            }
+        }
+    </script>
+
+    
+</body>
+
+</html>
